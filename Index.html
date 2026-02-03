@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chemistry Midterm Review</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  padding: 20px;
+}
+h1, h2 {
+  text-align: center;
+}
+#timer {
+  text-align: center;
+  font-size: 22px;
+  color: red;
+  margin-bottom: 15px;
+}
+.quiz-box {
+  background: #fff;
+  padding: 20px;
+  max-width: 1000px;
+  margin: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.question {
+  font-weight: bold;
+  margin-top: 20px;
+}
+button {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 5px;
+  border: none;
+  background: #e0e0e0;
+  cursor: pointer;
+}
+button:hover {
+  background: #cfcfcf;
+}
+.correct { background: #9cff9c; }
+.wrong { background: #ff9c9c; }
+#score {
+  text-align: center;
+  font-size: 22px;
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>Chemistry Midterm Examination Review</h1>
+<div id="timer">Time Left: 60:00</div>
+<div class="quiz-box" id="quiz"></div>
+<div id="score"></div>
+
+<script>
+/* ===== TIMER ===== */
+let timeLeft = 60 * 60; // 60 minutes
+const timerDisplay = document.getElementById("timer");
+
+const timer = setInterval(() => {
+  let minutes = Math.floor(timeLeft / 60);
+  let seconds = timeLeft % 60;
+  timerDisplay.textContent =
+    `Time Left: ${minutes}:${seconds.toString().padStart(2,"0")}`;
+  timeLeft--;
+  if (timeLeft < 0) {
+    clearInterval(timer);
+    finishExam();
+  }
+}, 1000);
+
+/* ===== QUESTIONS ===== */
+const questions = [
+
+/* Definition & Scope */
+{q:"Chemistry is the study of:",o:["Life","Matter and energy","Matter and its changes","Earth"],a:2},
+{q:"Which is NOT a branch of chemistry?",o:["Organic","Physical","Astronomy","Analytical"],a:2},
+
+/* Scientific Method */
+{q:"A scientific law describes:",o:["Why phenomena occur","What occurs repeatedly","An opinion","A guess"],a:1},
+{q:"Which variable is measured?",o:["Independent","Dependent","Controlled","Constant"],a:1},
+
+/* Matter & Energy */
+{q:"Which is an example of potential energy?",o:["Moving car","Stored battery","Heat","Light"],a:1},
+{q:"Which is NOT matter?",o:["Air","Water","Light","Iron"],a:2},
+
+/* Measurement */
+{q:"SI unit for temperature is:",o:["Celsius","Kelvin","Fahrenheit","Rankine"],a:1},
+{q:"Precision depends on:",o:["True value","Repetition","Unit","Instrument"],a:1},
+
+/* Dimensional Analysis */
+{q:"Which is a correct conversion factor?",o:["100 cm / 1 m","1 m / 100 cm","10 g / 1 kg","1 kg / 100 g"],a:1},
+
+/* Significant Figures */
+{q:"Sig figs in 200.0?",o:["1","2","3","4"],a:3},
+{q:"Sig figs in 0.00340?",o:["2","3","4","5"],a:1},
+
+/* Atomic Theory */
+{q:"Rutherford’s experiment used:",o:["Gold foil","Oil drops","Cathode rays","Electrons"],a:0},
+{q:"Thomson discovered:",o:["Proton","Neutron","Electron","Nucleus"],a:2},
+
+/* Nucleus */
+{q:"Atomic number equals number of:",o:["Neutrons","Electrons","Protons","Nucleons"],a:2},
+{q:"Mass number equals:",o:["p + e","p + n","e + n","n only"],a:1},
+
+/* Subatomic Particles */
+{q:"Electron mass compared to proton:",o:["Equal","Greater","Much smaller","Larger"],a:2},
+
+/* Isotopes */
+{q:"Carbon-12 and Carbon-14 differ in:",o:["Protons","Electrons","Neutrons","Charge"],a:2},
+
+/* Periodic Table */
+{q:"Alkali metals are in group:",o:["1","2","17","18"],a:0},
+{q:"Noble gases are:",o:["Reactive","Stable","Metallic","Liquid"],a:1},
+
+/* Electron Configuration */
+{q:"Order of filling starts with:",o:["2s","1s","2p","3s"],a:1},
+{q:"Maximum electrons in p sublevel:",o:["2","4","6","8"],a:2},
+
+/* Quantum Theory */
+{q:"Quantum theory applies best to:",o:["Large objects","Atoms","Planets","Cars"],a:1},
+
+/* Schrödinger */
+{q:"Electron cloud represents:",o:["Exact path","Probability region","Energy","Charge"],a:1},
+
+/* Photoelectric Effect */
+{q:"Increasing light frequency increases:",o:["Current","Electron energy","Mass","Orbit"],a:1},
+
+/* Bohr Theory */
+{q:"Electron jumps cause:",o:["Mass change","Energy absorption/emission","Decay","Fusion"],a:1},
+
+/* Quantum Numbers */
+{q:"Spin quantum number values:",o:["0,1","±1","±1/2","1/2 only"],a:2},
+{q:"mₗ describes:",o:["Energy","Shape","Orientation","Spin"],a:2},
+
+/* Aufbau */
+{q:"Aufbau principle is based on:",o:["Charge","Energy","Mass","Spin"],a:1},
+
+/* Pauli */
+{q:"Electrons in same orbital must have:",o:["Same spin","Opposite spin","No spin","Different charge"],a:1},
+
+/* Hund */
+{q:"Hund’s rule minimizes:",o:["Mass","Energy","Electron repulsion","Spin"],a:2}
+
+];
+
+/* ===== QUIZ LOGIC ===== */
+let score = 0;
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item, index) => {
+  const div = document.createElement("div");
+  div.innerHTML = `<div class="question">${index + 1}. ${item.q}</div>`;
+  item.o.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.textContent = opt;
+    btn.onclick = () => {
+      if (!btn.classList.contains("correct") && !btn.classList.contains("wrong")) {
+        if (i === item.a) {
+          btn.classList.add("correct");
+          score++;
+        } else {
+          btn.classList.add("wrong");
+        }
+      }
+    };
+    div.appendChild(btn);
+  });
+  quiz.appendChild(div);
+});
+
+function finishExam() {
+  quiz.innerHTML = "";
+  document.getElementById("score").innerHTML =
+    `<h2>Time's Up!</h2><p>Your Score: ${score} / ${questions.length}</p>`;
+}
+</script>
+
+</body>
+</html>
